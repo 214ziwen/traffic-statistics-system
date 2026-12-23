@@ -1,0 +1,32 @@
+# 场景 B：俯视单车道卡口（assets/car-detection.mp4，768x432，30 s）
+# 真实公开视频，用于验证同一套算法在真实机位下的可迁移性
+source: assets/car-detection.mp4
+weights: weights/yolov8n.pt
+out_dir: output/scene_lane
+ref_size: [768, 432]
+
+region:
+  - [40, 40]
+  - [740, 40]
+  - [740, 420]
+  - [40, 420]
+
+lines:
+  - name: CARD
+    p1: [0, 150]
+    p2: [768, 150]
+    dir_from_pos: 向上驶出
+    dir_from_neg: 向下驶入
+
+calibration:
+  p1: [0, 40]
+  p2: [0, 400]
+  length_m: 8.3
+
+classes: [car, truck, bus, motorcycle]
+capacity: 4
+free_flow_kmh: 25
+conf: 0.3
+iou: 0.5
+imgsz: 640
+device: cpu

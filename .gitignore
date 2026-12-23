@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+# 预训练权重与演示素材体积较大，不纳入版本库，用 tools/fetch_demo_assets.py 拉取
+weights/*.pt
+assets/*.mp4
+assets/*.mov
+assets/sim_crops/
+# 运行产物
+output/
+_scratch/
+*.log

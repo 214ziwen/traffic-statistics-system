@@ -1,0 +1,32 @@
+# 场景 A：仿真六车道车流（tools/make_sim_video.py 生成，1280x720 @ 25fps）
+# 车辆为真实视频抠图，车道/车速/流量分段可控，附带真值标注 sim_traffic_gt.csv
+source: assets/sim_traffic.mp4
+weights: weights/yolov8n.pt
+out_dir: output/scene_sim
+ref_size: [1280, 720]
+
+region:
+  - [170, 60]
+  - [1110, 60]
+  - [1110, 660]
+  - [170, 660]
+
+lines:
+  - name: MAIN
+    p1: [170, 430]
+    p2: [1110, 430]
+    dir_from_pos: 上行
+    dir_from_neg: 下行
+
+calibration:
+  p1: [295, 10]
+  p2: [815, 10]
+  length_m: 15.6
+
+classes: [car, truck, bus, motorcycle]
+capacity: 12
+free_flow_kmh: 70
+conf: 0.35
+iou: 0.5
+imgsz: 640
+device: cpu
